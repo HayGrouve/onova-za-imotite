@@ -22,3 +22,6 @@ dist-ssr
 # Data of the retired local server (v1-local)
 data/
 *.tmp
+
+# Claude Code local settings (personal permissions, never commit)
+.claude/settings.local.json
