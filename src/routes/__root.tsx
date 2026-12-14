@@ -13,6 +13,12 @@ import appCss from '../styles.css?url'
 const CONVEX_URL = import.meta.env.VITE_CONVEX_URL as string | undefined
 const convex = CONVEX_URL ? new ConvexReactClient(CONVEX_URL) : null
 
+// What a crawler or a link preview reads before any JavaScript runs.
+const SITE = 'https://imotite.onovaza.com/'
+const TITLE = 'Онова за имотите: обявите от imot.bg на карта'
+const DESCRIPTION =
+  'Търси в imot.bg и разгледай всички намерени обяви в списък и на карта, с филтри, цени на м² и история на цените.'
+
 export const Route = createRootRoute({
   head: () => ({
     meta: [
@@ -22,26 +28,21 @@ export const Route = createRootRoute({
         content: 'width=device-width, initial-scale=1, viewport-fit=cover',
       },
       { name: 'color-scheme', content: 'light dark' },
-      {
-        name: 'theme-color',
-        content: '#fcfcfc',
-        media: '(prefers-color-scheme: light)',
-      },
-      {
-        name: 'theme-color',
-        content: '#131316',
-        media: '(prefers-color-scheme: dark)',
-      },
-      { title: 'Онова за имотите' },
-      {
-        name: 'description',
-        content:
-          'Търси в imot.bg и разгледай всички намерени обяви в списък и на карта, с филтри, цени на м² и история на цените.',
-      },
+      // theme-color is in RootDocument: head() keeps one meta per name, and there are two.
+      { title: TITLE },
+      { name: 'description', content: DESCRIPTION },
+      { property: 'og:type', content: 'website' },
+      { property: 'og:site_name', content: 'онова за' },
+      { property: 'og:locale', content: 'bg_BG' },
+      { property: 'og:url', content: SITE },
+      { property: 'og:title', content: TITLE },
+      { property: 'og:description', content: DESCRIPTION },
     ],
     links: [
       { rel: 'stylesheet', href: appCss },
       { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
+      // One page: the canonical is the subdomain's root.
+      { rel: 'canonical', href: SITE },
     ],
   }),
   component: RootLayout,
@@ -73,6 +74,16 @@ function RootDocument({ children }: { children: React.ReactNode }) {
   return (
     <html lang="bg">
       <head>
+        <meta
+          name="theme-color"
+          content="#fcfcfc"
+          media="(prefers-color-scheme: light)"
+        />
+        <meta
+          name="theme-color"
+          content="#131316"
+          media="(prefers-color-scheme: dark)"
+        />
         <HeadContent />
       </head>
       <body>

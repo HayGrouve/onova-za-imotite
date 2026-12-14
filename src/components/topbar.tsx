@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import {
+  ArrowUpRightIcon,
   ClockCounterClockwiseIcon,
   DevicesIcon,
   DotsThreeIcon,
@@ -159,6 +160,15 @@ export function Topbar({
             <DropdownMenuItem onClick={onAbout}>
               <InfoIcon aria-hidden="true" />
               {t('about')}
+            </DropdownMenuItem>
+            <DropdownMenuSeparator />
+            {/* Back to the онова за hub: a plain, followed link. */}
+            <DropdownMenuItem
+              render={<a href="https://onovaza.com/" />}
+              className="whitespace-nowrap text-muted-foreground"
+            >
+              <ArrowUpRightIcon aria-hidden="true" />
+              {t('hubLink')}
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

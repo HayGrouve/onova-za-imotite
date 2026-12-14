@@ -1,0 +1,3 @@
+# One public page and no sign-in: nothing to keep out.
+User-agent: *
+Allow: /

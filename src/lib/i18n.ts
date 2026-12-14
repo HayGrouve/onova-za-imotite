@@ -8,6 +8,7 @@ export type { Lang }
 const STRINGS = {
   en: {
     appTitle: 'Онова за имотите',
+    documentTitle: 'Онова за имотите: imot.bg listings on a map',
     searchLabel: 'Search',
     searchHint:
       'Latin or Cyrillic: "bov" also finds Бов. Press / to jump here.',
@@ -95,6 +96,7 @@ const STRINGS = {
     listingsCount: '{n} listings',
     placesCount: '{n} places',
     about: 'How it works',
+    hubLink: 'More онова за… at onovaza.com',
     langToggle: 'БГ',
     langToggleTitle: 'Превключи на български',
 
@@ -489,6 +491,7 @@ const STRINGS = {
 
   bg: {
     appTitle: 'Онова за имотите',
+    documentTitle: 'Онова за имотите: обявите от imot.bg на карта',
     searchLabel: 'Търсене',
     searchHint:
       'Кирилица или латиница: „bov“ намира и Бов. Натиснете /, за да стигнете дотук.',
@@ -576,6 +579,7 @@ const STRINGS = {
     listingsCount: '{n} обяви',
     placesCount: '{n} населени места',
     about: 'Как работи',
+    hubLink: 'Още онова за… на onovaza.com',
     langToggle: 'EN',
     langToggleTitle: 'Switch to English',
 

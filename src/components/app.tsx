@@ -235,7 +235,7 @@ export function App() {
 
   useEffect(() => {
     document.documentElement.lang = lang
-    document.title = t('appTitle')
+    document.title = t('documentTitle')
   }, [lang, t])
 
   useEffect(() => {
