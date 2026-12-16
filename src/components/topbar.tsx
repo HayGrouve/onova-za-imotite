@@ -8,6 +8,7 @@ import {
   InfoIcon,
   MagnifyingGlassIcon,
   PlusIcon,
+  ShieldCheckIcon,
   TranslateIcon,
 } from '@phosphor-icons/react'
 import { Button } from '#/components/ui/button'
@@ -162,6 +163,19 @@ export function Topbar({
               {t('about')}
             </DropdownMenuItem>
             <DropdownMenuSeparator />
+            {/* The hub's policy covers this app; it is in Bulgarian only. */}
+            <DropdownMenuItem
+              render={
+                <a
+                  href="https://onovaza.com/poveritelnost#imotite"
+                  hrefLang="bg"
+                />
+              }
+              className="text-muted-foreground"
+            >
+              <ShieldCheckIcon aria-hidden="true" />
+              {t('privacyLink')}
+            </DropdownMenuItem>
             {/* Back to the онова за hub: a plain, followed link. */}
             <DropdownMenuItem
               render={<a href="https://onovaza.com/" />}
